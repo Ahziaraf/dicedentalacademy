@@ -11,18 +11,18 @@ interface DivisionCardProps {
 
 function DivisionCard({ title, description, icon, logoPlaceholder, logoUrl }: DivisionCardProps) {
   return (
-    <div className="group bg-gradient-to-br from-white/8 to-white/3 backdrop-blur-lg border border-white/15 p-12 rounded-2xl hover:from-white/12 hover:to-white/6 transition-all duration-500 transform hover:scale-110 hover:shadow-2xl hover:shadow-white/10 cursor-pointer">
-      <div className="relative mb-10">
+    <div className="group bg-gradient-to-br from-white/8 to-white/3 backdrop-blur-lg border border-white/15 border-b-0 p-8 rounded-2xl hover:from-white/12 hover:to-white/6 transition-all duration-500 transform hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:shadow-white/10 cursor-pointer overflow-hidden">
+      <div className="relative mb-2">
         {logoUrl ? (
-          <div className="relative h-40 flex items-center justify-center">
+          <div className="relative h-32 flex items-center justify-center">
             <img
               src={logoUrl}
               alt={title}
-              className="h-40 w-auto object-contain filter drop-shadow-xl group-hover:drop-shadow-2xl transition-all"
+              className="h-32 w-auto object-contain filter drop-shadow-xl group-hover:drop-shadow-2xl transition-all"
             />
           </div>
         ) : (
-          <div className="bg-gradient-to-br from-white/15 to-white/5 h-40 rounded-2xl flex items-center justify-center mx-auto group-hover:from-white/25 group-hover:to-white/10 transition-all border border-white/30">
+          <div className="bg-gradient-to-br from-white/15 to-white/5 h-32 rounded-2xl flex items-center justify-center mx-auto group-hover:from-white/25 group-hover:to-white/10 transition-all border border-white/30">
             <div className="text-center">
               <div className="mb-2">{icon}</div>
               <div className="text-xs font-semibold text-gray-300 tracking-wider">{logoPlaceholder}</div>
@@ -30,7 +30,7 @@ function DivisionCard({ title, description, icon, logoPlaceholder, logoUrl }: Di
           </div>
         )}
       </div>
-      <h3 className="text-2xl font-bold text-white mb-3 tracking-tight">{title}</h3>
+      <h3 className="text-xl font-bold text-white mb-2 tracking-tight">{title}</h3>
       <p className="text-gray-300 leading-relaxed text-sm font-light">
         {description}
       </p>
@@ -73,6 +73,8 @@ export default function Hero() {
     }
 
     function drawNode(x: number, y: number, size: number, rotation: number) {
+      if (!ctx) return;
+      
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(rotation);
@@ -200,11 +202,11 @@ export default function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <button className="group bg-white text-black px-8 py-4 rounded-sm font-semibold hover:bg-gray-200 transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+            <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold hover:bg-gray-200 transition-all transform hover:scale-105 flex items-center justify-center gap-2">
               Get in Touch
               <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
             </button>
-            <button className="border border-white/30 text-white px-8 py-4 rounded-sm font-semibold hover:bg-white/10 transition-all">
+            <button className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all">
               Explore Our Services
             </button>
           </div>

@@ -28,7 +28,7 @@ export default function Navigation() {
               <a href="#contact" className="text-white hover:text-gray-300 transition-colors font-medium scroll-smooth">
                 Contact
               </a>
-              <a href="#contact" className="bg-white text-black px-6 py-2.5 rounded-sm font-semibold hover:bg-gray-200 transition-all transform hover:scale-105">
+              <a href="#contact" className="bg-white rounded-full text-black px-6 py-2.5  font-semibold hover:bg-gray-200 transition-all transform hover:scale-105">
                 Get in Touch
               </a>
             </div>
@@ -76,7 +76,7 @@ export default function Navigation() {
             >
               Contact
             </a>
-            <a href="#contact" className="w-full bg-white text-black px-6 py-3 rounded-sm font-semibold hover:bg-gray-200 transition-all block text-center" onClick={() => setIsOpen(false)}>
+            <a href="#contact" className="w-full bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200 transition-all block text-center" onClick={() => setIsOpen(false)}>
               Get in Touch
             </a>
           </div>

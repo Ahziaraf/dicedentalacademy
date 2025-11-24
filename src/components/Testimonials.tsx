@@ -55,7 +55,7 @@ const testimonials: Testimonial[] = [
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-sm hover:bg-white/10 transition-all">
+    <div className="bg-white/5 backdrop-blur-sm  border border-white/10 p-8 rounded-xl hover:bg-white/10 transition-all">
       <div className="flex gap-1 mb-4">
         {[...Array(testimonial.rating)].map((_, i) => (
           <Star key={i} size={18} className="text-yellow-400 fill-yellow-400" />
@@ -92,7 +92,7 @@ export default function Testimonials() {
 
         <div className="mt-16 text-center">
           <p className="text-gray-300 mb-6">Join hundreds of satisfied clients worldwide</p>
-          <button className="bg-white text-black px-8 py-4 rounded-sm font-semibold hover:bg-gray-200 transition-all transform hover:scale-105">
+          <button className="bg-white rounded-full text-black px-8 py-4  font-semibold hover:bg-gray-200 transition-all transform hover:scale-105">
             Start Your Journey With Us
           </button>
         </div>

@@ -2,7 +2,12 @@
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        heading: ['Roboto', 'sans-serif'],
+        body: ['Poppins', 'sans-serif'],
+      },
+    },
   },
   plugins: [],
 };

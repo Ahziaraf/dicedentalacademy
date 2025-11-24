@@ -5,7 +5,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-black border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-16 pb-2">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div>
             <h3 className="text-xl font-bold text-white mb-4">TRAYDIA LLC</h3>
@@ -66,25 +66,25 @@ export default function Footer() {
             <div className="flex gap-4">
               <a
                 href="#"
-                className="bg-white/10 w-10 h-10 rounded-sm flex items-center justify-center text-white hover:bg-white hover:text-black transition-all"
+                className=" bg-white/10 w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all"
               >
                 <Facebook size={20} />
               </a>
               <a
                 href="#"
-                className="bg-white/10 w-10 h-10 rounded-sm flex items-center justify-center text-white hover:bg-white hover:text-black transition-all"
+                className="bg-white/10 w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all"
               >
                 <Twitter size={20} />
               </a>
               <a
                 href="#"
-                className="bg-white/10 w-10 h-10 rounded-sm flex items-center justify-center text-white hover:bg-white hover:text-black transition-all"
+                className="bg-white/10 w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all"
               >
                 <Linkedin size={20} />
               </a>
               <a
                 href="mailto:info@traydia.com"
-                className="bg-white/10 w-10 h-10 rounded-sm flex items-center justify-center text-white hover:bg-white hover:text-black transition-all"
+                className="bg-white/10 w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all"
               >
                 <Mail size={20} />
               </a>
