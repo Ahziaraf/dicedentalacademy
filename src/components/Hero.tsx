@@ -76,7 +76,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
+    <section id="home" className="relative min-h-screen pt-10 pb-6 flex items-center justify-center overflow-hidden bg-black">
       {/* Video Background */}
       <video
         ref={videoRef}
@@ -93,9 +93,9 @@ export default function Hero() {
       {/* Black overlay */}
       <div className="absolute inset-0 bg-black/80 z-0"></div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center mt-18 md:mt-26">
         <div className="animate-fade-in-up">
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-6 tracking-tight leading-tight">
+          <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white mb-6 tracking-tight leading-tight mt-16 md:mt-0">
             EMPOWERING TOMORROWŚ 
             <br />
             <span className="text-gray-100">
@@ -103,7 +103,7 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
             TRAYDIA LLC delivers world-class BPO, IT development, and media services
             to elevate your business globally
           </p>
