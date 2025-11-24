@@ -63,7 +63,7 @@ const testimonials: Testimonial[] = [
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <div className="border border-white/10 p-8 rounded-xl hover:border-white/20 transition-all h-full flex flex-col">
+    <div className="bg-[#2a2a2a]  p-8 rounded-xl hover:border-gray-500 transition-all h-full flex flex-col">
       {/* Quote icon */}
       <div className="mb-4">
         <Quote size={24} className="text-white/30" />
@@ -156,7 +156,7 @@ function CounterStat({ value, label, suffix = '' }: { value: number; label: stri
 
 export default function Testimonials() {
   return (
-    <section className="py-24 bg-black">
+    <section className="py-24 bg-[#1a1a1a]">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -176,7 +176,7 @@ export default function Testimonials() {
         </div>
 
         {/* Stats section */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 py-8 border-y border-white/10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 py-8 border-y border-gray-700">
           <CounterStat value={500} label="Happy Clients" suffix="+" />
           <CounterStat value={98} label="Satisfaction Rate" suffix="%" />
           <CounterStat value={1000} label="Projects Delivered" suffix="+" />

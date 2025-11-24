@@ -5,7 +5,7 @@ export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
+    <nav className="fixed w-full z-50 bg-[#1a1a1a] ">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center pt-3">
@@ -48,7 +48,7 @@ export default function Navigation() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-black/95 backdrop-blur-md border-t border-white/10">
+        <div className="md:hidden bg-[#1a1a1a] border-t border-gray-700">
           <div className="px-6 py-4 space-y-4">
             <a
               href="#home"

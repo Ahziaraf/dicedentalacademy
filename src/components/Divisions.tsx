@@ -2,7 +2,7 @@ import { CheckCircle } from 'lucide-react';
 
 export default function Divisions() {
   return (
-    <section id="divisions" className="py-32 bg-gradient-to-b from-black via-black to-black/50">
+    <section id="divisions" className="py-32 bg-[#2a2a2a]">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-24">
           <h2 className="text-6xl md:text-7xl font-bold text-white mb-6 tracking-tight">
@@ -17,7 +17,7 @@ export default function Divisions() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="order-2 lg:order-1 animate-slide-in-left">
               <div className="flex items-center gap-4 mb-8">
-                <div className="w-2 h-12 bg-gradient-to-b from-blue-400 to-blue-600 rounded-full"></div>
+                <div className="w-2 h-12 bg-gradient-to-b from-gray-400 to-gray-600 rounded-full"></div>
                 <h3 className="text-5xl font-bold text-white tracking-tight">TRAYDIA BPO</h3>
               </div>
               <p className="text-lg text-gray-300 mb-8 leading-relaxed font-light">
@@ -25,27 +25,27 @@ export default function Divisions() {
               </p>
               <ul className="space-y-4 mb-10">
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-1">
-                  <CheckCircle size={24} className="text-blue-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">Customer Support & Service</span>
                 </li>
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-2">
-                  <CheckCircle size={24} className="text-blue-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">Client Relations Management</span>
                 </li>
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-3">
-                  <CheckCircle size={24} className="text-blue-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">24/7 Multilingual Support</span>
                 </li>
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-4">
-                  <CheckCircle size={24} className="text-blue-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">Quality Assurance Excellence</span>
                 </li>
               </ul>
-              <button className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-blue-500/50">
+              <button className="bg-white text-black px-8 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 hover:bg-gray-200 shadow-lg">
                 Learn More
               </button>
             </div>
-            <div className="order-1 lg:order-2 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/20 rounded-3xl p-16 h-96 flex items-center justify-center animate-scale-in">
+            <div className="order-1 lg:order-2 bg-[#1a1a1a] rounded-3xl p-16 h-96 flex items-center justify-center animate-scale-in">
               <img
                 src="/Traydia bpo logo.JPG"
                 alt="TRAYDIA BPO"
@@ -55,7 +55,7 @@ export default function Divisions() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/20 rounded-3xl p-16 h-96 flex items-center justify-center animate-scale-in">
+            <div className="bg-[#1a1a1a] rounded-3xl p-16 h-96 flex items-center justify-center animate-scale-in">
               <img
                 src="/traydia DevWorks logo (4).png"
                 alt="TRAYDIA DevWorks"
@@ -64,7 +64,7 @@ export default function Divisions() {
             </div>
             <div className="animate-slide-in-right">
               <div className="flex items-center gap-4 mb-8">
-                <div className="w-2 h-12 bg-gradient-to-b from-purple-400 to-purple-600 rounded-full"></div>
+                <div className="w-2 h-12 bg-gradient-to-b from-gray-400 to-gray-600 rounded-full"></div>
                 <h3 className="text-5xl font-bold text-white tracking-tight">TRAYDIA DevWorks</h3>
               </div>
               <p className="text-lg text-gray-300 mb-8 leading-relaxed font-light">
@@ -72,23 +72,23 @@ export default function Divisions() {
               </p>
               <ul className="space-y-4 mb-10">
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-1">
-                  <CheckCircle size={24} className="text-purple-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">Custom Software Development</span>
                 </li>
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-2">
-                  <CheckCircle size={24} className="text-purple-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">Web & Mobile Applications</span>
                 </li>
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-3">
-                  <CheckCircle size={24} className="text-purple-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">Cloud Solutions & Infrastructure</span>
                 </li>
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-4">
-                  <CheckCircle size={24} className="text-purple-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">Digital Transformation Consulting</span>
                 </li>
               </ul>
-              <button className="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-purple-500/50">
+              <button className="bg-white text-black px-8 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 hover:bg-gray-200 shadow-lg">
                 Learn More
               </button>
             </div>
@@ -97,7 +97,7 @@ export default function Divisions() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="order-2 lg:order-1 animate-slide-in-left">
               <div className="flex items-center gap-4 mb-8">
-                <div className="w-2 h-12 bg-gradient-to-b from-amber-400 to-amber-600 rounded-full"></div>
+                <div className="w-2 h-12 bg-gradient-to-b from-gray-400 to-gray-600 rounded-full"></div>
                 <h3 className="text-5xl font-bold text-white tracking-tight">TRAYDIA MediaWorks</h3>
               </div>
               <p className="text-lg text-gray-300 mb-8 leading-relaxed font-light">
@@ -105,27 +105,27 @@ export default function Divisions() {
               </p>
               <ul className="space-y-4 mb-10">
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-1">
-                  <CheckCircle size={24} className="text-amber-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">Professional Video Production</span>
                 </li>
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-2">
-                  <CheckCircle size={24} className="text-amber-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">Advanced Video Editing</span>
                 </li>
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-3">
-                  <CheckCircle size={24} className="text-amber-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">Graphic Design & Branding</span>
                 </li>
                 <li className="flex items-center gap-3 text-gray-200 animate-fade-in-up stagger-4">
-                  <CheckCircle size={24} className="text-amber-400 flex-shrink-0" />
+                  <CheckCircle size={24} className="text-gray-400 flex-shrink-0" />
                   <span className="font-light">Animation & Motion Graphics</span>
                 </li>
               </ul>
-              <button className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-amber-500/50">
+              <button className="bg-white text-black px-8 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 hover:bg-gray-200 shadow-lg">
                 Learn More
               </button>
             </div>
-            <div className="order-1 lg:order-2 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/20 rounded-3xl p-16 h-96 flex items-center justify-center animate-scale-in">
+            <div className="order-1 lg:order-2 bg-[#1a1a1a] rounded-3xl p-16 h-96 flex items-center justify-center animate-scale-in">
               <img
                 src="/TRAYDIA MEDIA WORKS LOGO  copy.png"
                 alt="TRAYDIA MediaWorks"
