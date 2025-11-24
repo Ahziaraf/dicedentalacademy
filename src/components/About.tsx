@@ -6,10 +6,10 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="mb-24">
           <h2 className="text-6xl md:text-7xl font-bold text-white mb-6 tracking-tight">
-            About <span className="text-gray-100">Traydia LLC</span>
+            About <span className="text-gray-100">TRAYDIA LLC</span>
           </h2>
           <p className="text-lg text-gray-300 max-w-3xl leading-relaxed font-light">
-            Founded with a vision to revolutionize global business solutions, Traydia LLC brings together expertise in customer relations, technology development, and creative media services under one unified platform.
+            Founded with a vision to revolutionize global business solutions, TRAYDIA LLC brings together expertise in customer relations, technology development, and creative media services under one unified platform.
           </p>
         </div>
 
@@ -17,10 +17,10 @@ export default function About() {
           <div className="animate-slide-in-left">
             <h3 className="text-4xl font-bold text-white mb-6">Our Story</h3>
             <p className="text-gray-300 leading-relaxed mb-4 font-light">
-              Traydia LLC was established by visionary entrepreneur Akif Abbasi with a singular mission: to provide comprehensive, world-class outsourcing and digital solutions to businesses worldwide. Starting as a boutique service provider, we've grown into a powerhouse spanning three dynamic divisions.
+              TRAYDIA LLC was established by visionary entrepreneur Akif Abbasi with a singular mission: to provide comprehensive, world-class outsourcing and digital solutions to businesses worldwide. Starting as a boutique service provider, we've grown into a powerhouse spanning three dynamic divisions.
             </p>
             <p className="text-gray-300 leading-relaxed font-light">
-              Today, Traydia LLC serves hundreds of global clients across multiple industries, delivering excellence through our customer-focused approach, cutting-edge technology, and creative innovation.
+              Today, TRAYDIA LLC serves hundreds of global clients across multiple industries, delivering excellence through our customer-focused approach, cutting-edge technology, and creative innovation.
             </p>
           </div>
 
@@ -36,7 +36,7 @@ export default function About() {
             <h4 className="text-3xl font-bold text-white mb-2 text-center">Akif Abbasi</h4>
             <p className="text-blue-400 mb-4 font-semibold text-center">Founder & Chief Executive Officer</p>
             <p className="text-gray-300 leading-relaxed font-light text-center">
-              Akif Abbasi is a visionary leader with over two decades of experience in building scalable business solutions. His strategic direction has positioned Traydia LLC as an industry leader in BPO, IT development, and media services.
+              Akif Abbasi is a visionary leader with over two decades of experience in building scalable business solutions. His strategic direction has positioned TRAYDIA LLC as an industry leader in BPO, IT development, and media services.
             </p>
           </div>
         </div>

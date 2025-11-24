@@ -180,24 +180,17 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/60 to-black pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center">
-        <div className="animate-fade-in-down mb-12">
-          <img
-            src="/WhatsApp Image 2025-04-09 at 9.48.08 PM.jpeg"
-            alt="Traydia LLC"
-            className="h-20 md:h-28 mx-auto animate-float drop-shadow-xl"
-          />
-        </div>
         <div className="animate-fade-in-up">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight leading-tight">
-            Global Excellence in
+          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-6 tracking-tight leading-tight">
+            EMPOWERING TOMORROWŚ 
             <br />
             <span className="text-gray-100">
-              Business Solutions
+              INNOVATIONS
             </span>
           </h1>
 
           <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
-            Traydia LLC delivers world-class BPO, IT development, and media services
+            TRAYDIA LLC delivers world-class BPO, IT development, and media services
             to elevate your business globally
           </p>
 
@@ -214,7 +207,7 @@ export default function Hero() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
             <div className="animate-fade-in-up stagger-1">
               <DivisionCard
-                title="Traydia BPO"
+                title="TRAYDIA BPO"
                 description="Customer service, care, and client relations management for global businesses"
                 icon={<Globe size={32} className="text-white" />}
                 logoPlaceholder="BPO"
@@ -224,7 +217,7 @@ export default function Hero() {
 
             <div className="animate-fade-in-up stagger-2">
               <DivisionCard
-                title="Traydia DevWorks"
+                title="TRAYDIA DevWorks"
                 description="Cutting-edge IT and development services to power your digital transformation"
                 icon={<Code size={32} className="text-white" />}
                 logoPlaceholder="DEV"
@@ -234,7 +227,7 @@ export default function Hero() {
 
             <div className="animate-fade-in-up stagger-3">
               <DivisionCard
-                title="Traydia MediaWorks"
+                title="TRAYDIA MediaWorks"
                 description="Professional video editing and graphic design to amplify your brand"
                 icon={<Video size={32} className="text-white" />}
                 logoPlaceholder="MEDIA"

@@ -19,17 +19,17 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <a href="#divisions" className="text-gray-400 hover:text-white transition-colors">
-                  Traydia BPO
+                  TRAYDIA BPO
                 </a>
               </li>
               <li>
                 <a href="#divisions" className="text-gray-400 hover:text-white transition-colors">
-                  Traydia DevWorks
+                  TRAYDIA DevWorks
                 </a>
               </li>
               <li>
                 <a href="#divisions" className="text-gray-400 hover:text-white transition-colors">
-                  Traydia MediaWorks
+                  TRAYDIA MediaWorks
                 </a>
               </li>
             </ul>
@@ -95,7 +95,7 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between">
             <p className="text-gray-400 text-sm">
-              &copy; {currentYear} Traydia LLC. All rights reserved.
+              &copy; {currentYear} TRAYDIA LLC. All rights reserved.
             </p>
             <p className="text-gray-400 text-sm mt-4 md:mt-0">
               Founded by Akif Abbasi

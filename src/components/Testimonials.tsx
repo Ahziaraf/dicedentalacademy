@@ -15,7 +15,7 @@ const testimonials: Testimonial[] = [
     name: "Sarah Mitchell",
     company: "TechFlow Industries",
     role: "Operations Director",
-    content: "Traydia's BPO services transformed our customer support. The quality is exceptional and the team is incredibly responsive. Highly recommended!",
+    content: "TRAYDIA's BPO services transformed our customer support. The quality is exceptional and the team is incredibly responsive. Highly recommended!",
     rating: 5,
     avatar: "SM"
   },
@@ -31,7 +31,7 @@ const testimonials: Testimonial[] = [
     name: "Emma Rodriguez",
     company: "Creative Brands Co.",
     role: "Marketing Manager",
-    content: "Traydia MediaWorks created stunning video content that elevated our brand significantly. The creative team truly understands storytelling.",
+    content: "TRAYDIA MediaWorks created stunning video content that elevated our brand significantly. The creative team truly understands storytelling.",
     rating: 5,
     avatar: "ER"
   },
@@ -39,7 +39,7 @@ const testimonials: Testimonial[] = [
     name: "Michael Patel",
     company: "Global Solutions Ltd.",
     role: "Managing Director",
-    content: "Partnering with Traydia LLC gave us access to world-class services across all divisions. They're a true one-stop solution for business excellence.",
+    content: "Partnering with TRAYDIA LLC gave us access to world-class services across all divisions. They're a true one-stop solution for business excellence.",
     rating: 5,
     avatar: "MP"
   },
@@ -47,7 +47,7 @@ const testimonials: Testimonial[] = [
     name: "Lisa Anderson",
     company: "Innovation Partners",
     role: "CEO",
-    content: "The professionalism and dedication Traydia brings to every project is outstanding. They've become an integral part of our success story.",
+    content: "The professionalism and dedication TRAYDIA brings to every project is outstanding. They've become an integral part of our success story.",
     rating: 5,
     avatar: "LA"
   },
@@ -55,7 +55,7 @@ const testimonials: Testimonial[] = [
     name: "David Thompson",
     company: "Enterprise Group",
     role: "VP Business Development",
-    content: "Outstanding service quality and competitive pricing. Traydia LLC consistently delivers results that exceed expectations.",
+    content: "Outstanding service quality and competitive pricing. TRAYDIA LLC consistently delivers results that exceed expectations.",
     rating: 5,
     avatar: "DT"
   }

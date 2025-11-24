@@ -18,7 +18,7 @@ export default function Divisions() {
             <div className="order-2 lg:order-1 animate-slide-in-left">
               <div className="flex items-center gap-4 mb-8">
                 <div className="w-2 h-12 bg-gradient-to-b from-blue-400 to-blue-600 rounded-full"></div>
-                <h3 className="text-5xl font-bold text-white tracking-tight">Traydia BPO</h3>
+                <h3 className="text-5xl font-bold text-white tracking-tight">TRAYDIA BPO</h3>
               </div>
               <p className="text-lg text-gray-300 mb-8 leading-relaxed font-light">
                 Global customer service excellence powering businesses worldwide.
@@ -48,7 +48,7 @@ export default function Divisions() {
             <div className="order-1 lg:order-2 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/20 rounded-3xl p-16 h-96 flex items-center justify-center animate-scale-in">
               <img
                 src="/Traydia bpo logo.JPG"
-                alt="Traydia BPO"
+                alt="TRAYDIA BPO"
                 className="h-80 w-auto object-contain filter drop-shadow-2xl hover:scale-110 transition-transform duration-500"
               />
             </div>
@@ -58,14 +58,14 @@ export default function Divisions() {
             <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/20 rounded-3xl p-16 h-96 flex items-center justify-center animate-scale-in">
               <img
                 src="/traydia DevWorks logo (4).png"
-                alt="Traydia DevWorks"
+                alt="TRAYDIA DevWorks"
                 className="h-80 w-auto object-contain filter drop-shadow-2xl hover:scale-110 transition-transform duration-500"
               />
             </div>
             <div className="animate-slide-in-right">
               <div className="flex items-center gap-4 mb-8">
                 <div className="w-2 h-12 bg-gradient-to-b from-purple-400 to-purple-600 rounded-full"></div>
-                <h3 className="text-5xl font-bold text-white tracking-tight">Traydia DevWorks</h3>
+                <h3 className="text-5xl font-bold text-white tracking-tight">TRAYDIA DevWorks</h3>
               </div>
               <p className="text-lg text-gray-300 mb-8 leading-relaxed font-light">
                 Cutting-edge technology solutions driving digital transformation.
@@ -98,7 +98,7 @@ export default function Divisions() {
             <div className="order-2 lg:order-1 animate-slide-in-left">
               <div className="flex items-center gap-4 mb-8">
                 <div className="w-2 h-12 bg-gradient-to-b from-amber-400 to-amber-600 rounded-full"></div>
-                <h3 className="text-5xl font-bold text-white tracking-tight">Traydia MediaWorks</h3>
+                <h3 className="text-5xl font-bold text-white tracking-tight">TRAYDIA MediaWorks</h3>
               </div>
               <p className="text-lg text-gray-300 mb-8 leading-relaxed font-light">
                 Premium creative services elevating your brand through visual excellence.
@@ -128,7 +128,7 @@ export default function Divisions() {
             <div className="order-1 lg:order-2 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl border border-white/20 rounded-3xl p-16 h-96 flex items-center justify-center animate-scale-in">
               <img
                 src="/TRAYDIA MEDIA WORKS LOGO  copy.png"
-                alt="Traydia MediaWorks"
+                alt="TRAYDIA MediaWorks"
                 className="h-80 w-auto object-contain filter drop-shadow-2xl hover:scale-110 transition-transform duration-500"
               />
             </div>

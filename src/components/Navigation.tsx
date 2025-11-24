@@ -8,10 +8,12 @@ export default function Navigation() {
     <nav className="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-white/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          <div className="flex items-center">
-            <span className="text-2xl font-bold text-white tracking-tight">
-              TRAYDIA<span className="text-gray-400"> LLC</span>
-            </span>
+          <div className="flex items-center pt-3">
+            <img
+              src="/main_logo.png"
+              alt="TRAYDIA LLC"
+              className="h-[160px] w-auto"
+            />
           </div>
 
           <div className="hidden md:block">

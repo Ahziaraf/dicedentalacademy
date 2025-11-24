@@ -35,7 +35,7 @@ export default function Contact() {
             Get in <span className="text-gray-100">Touch</span>
           </h2>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto font-light">
-            Ready to elevate your business? Contact our team today and discover how Traydia LLC can transform your operations.
+            Ready to elevate your business? Contact our team today and discover how TRAYDIA LLC can transform your operations.
           </p>
         </div>
 
