@@ -1,4 +1,5 @@
-import { Star } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 
 interface Testimonial {
   name: string;
@@ -6,6 +7,7 @@ interface Testimonial {
   role: string;
   content: string;
   rating: number;
+  avatar: string;
 }
 
 const testimonials: Testimonial[] = [
@@ -14,61 +16,140 @@ const testimonials: Testimonial[] = [
     company: "TechFlow Industries",
     role: "Operations Director",
     content: "Traydia's BPO services transformed our customer support. The quality is exceptional and the team is incredibly responsive. Highly recommended!",
-    rating: 5
+    rating: 5,
+    avatar: "SM"
   },
   {
     name: "James Chen",
     company: "Digital Enterprises Inc.",
     role: "CTO",
     content: "Their DevWorks division delivered our entire platform ahead of schedule. Professional, skilled, and a pleasure to work with throughout the project.",
-    rating: 5
+    rating: 5,
+    avatar: "JC"
   },
   {
     name: "Emma Rodriguez",
     company: "Creative Brands Co.",
     role: "Marketing Manager",
     content: "Traydia MediaWorks created stunning video content that elevated our brand significantly. The creative team truly understands storytelling.",
-    rating: 5
+    rating: 5,
+    avatar: "ER"
   },
   {
     name: "Michael Patel",
     company: "Global Solutions Ltd.",
     role: "Managing Director",
     content: "Partnering with Traydia LLC gave us access to world-class services across all divisions. They're a true one-stop solution for business excellence.",
-    rating: 5
+    rating: 5,
+    avatar: "MP"
   },
   {
     name: "Lisa Anderson",
     company: "Innovation Partners",
     role: "CEO",
     content: "The professionalism and dedication Traydia brings to every project is outstanding. They've become an integral part of our success story.",
-    rating: 5
+    rating: 5,
+    avatar: "LA"
   },
   {
     name: "David Thompson",
     company: "Enterprise Group",
     role: "VP Business Development",
     content: "Outstanding service quality and competitive pricing. Traydia LLC consistently delivers results that exceed expectations.",
-    rating: 5
+    rating: 5,
+    avatar: "DT"
   }
 ];
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <div className="bg-white/5 backdrop-blur-sm  border border-white/10 p-8 rounded-xl hover:bg-white/10 transition-all">
+    <div className="border border-white/10 p-8 rounded-xl hover:border-white/20 transition-all h-full flex flex-col">
+      {/* Quote icon */}
+      <div className="mb-4">
+        <Quote size={24} className="text-white/30" />
+      </div>
+      
+      {/* Rating */}
       <div className="flex gap-1 mb-4">
         {[...Array(testimonial.rating)].map((_, i) => (
-          <Star key={i} size={18} className="text-yellow-400 fill-yellow-400" />
+          <Star key={i} size={14} className="text-yellow-400 fill-yellow-400" />
         ))}
       </div>
-      <p className="text-gray-300 mb-6 leading-relaxed">
-        "{testimonial.content}"
+
+      {/* Content */}
+      <p className="text-gray-300 leading-relaxed flex-grow mb-6 italic">
+        {testimonial.content}
       </p>
-      <div>
-        <h4 className="text-white font-semibold">{testimonial.name}</h4>
-        <p className="text-gray-400 text-sm">{testimonial.role}</p>
-        <p className="text-gray-500 text-sm">{testimonial.company}</p>
+
+      {/* Avatar and info */}
+      <div className="flex items-center gap-3 mt-auto">
+        <div className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center font-semibold text-sm">
+          {testimonial.avatar}
+        </div>
+        <div>
+          <h4 className="text-white font-semibold">{testimonial.name}</h4>
+          <p className="text-gray-400 text-sm">{testimonial.role}</p>
+        </div>
       </div>
+    </div>
+  );
+}
+
+function CounterStat({ value, label, suffix = '' }: { value: number; label: string; suffix?: string }) {
+  const [count, setCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isVisible) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    const currentRef = ref.current;
+    if (currentRef) {
+      observer.observe(currentRef);
+    }
+
+    return () => {
+      if (currentRef) {
+        observer.unobserve(currentRef);
+      }
+    };
+  }, [isVisible]);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    const duration = 2000; // 2 seconds
+    const steps = 60;
+    const increment = value / steps;
+    const stepDuration = duration / steps;
+
+    let currentStep = 0;
+    const timer = setInterval(() => {
+      currentStep++;
+      if (currentStep >= steps) {
+        setCount(value);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(increment * currentStep));
+      }
+    }, stepDuration);
+
+    return () => clearInterval(timer);
+  }, [isVisible, value]);
+
+  return (
+    <div ref={ref} className="text-center">
+      <div className="text-3xl font-bold text-white mb-1">
+        {count}{suffix}
+      </div>
+      <div className="text-gray-400 text-sm">{label}</div>
     </div>
   );
 }
@@ -77,23 +158,36 @@ export default function Testimonials() {
   return (
     <section className="py-24 bg-black">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <h2 className="text-5xl md:text-6xl font-bold text-white mb-6 tracking-tight text-center">
-          What Our <span className="bg-gradient-to-r from-white via-gray-300 to-gray-500 bg-clip-text text-transparent">Clients Say</span>
-        </h2>
-        <p className="text-xl text-gray-300 max-w-3xl mx-auto text-center mb-16">
-          Trusted by leading companies worldwide for exceptional service quality and transformative results.
-        </p>
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h2 className="text-5xl md:text-6xl font-bold text-white mb-4">
+            What Our Clients Say
+          </h2>
+          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+            Trusted by leading companies worldwide for exceptional service quality and transformative results.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Testimonials grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {testimonials.map((testimonial, index) => (
             <TestimonialCard key={index} testimonial={testimonial} />
           ))}
         </div>
 
-        <div className="mt-16 text-center">
-          <p className="text-gray-300 mb-6">Join hundreds of satisfied clients worldwide</p>
-          <button className="bg-white rounded-full text-black px-8 py-4  font-semibold hover:bg-gray-200 transition-all transform hover:scale-105">
-            Start Your Journey With Us
+        {/* Stats section */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 py-8 border-y border-white/10">
+          <CounterStat value={500} label="Happy Clients" suffix="+" />
+          <CounterStat value={98} label="Satisfaction Rate" suffix="%" />
+          <CounterStat value={1000} label="Projects Delivered" suffix="+" />
+          <CounterStat value={24} label="Support Available" suffix="/7" />
+        </div>
+
+        {/* CTA */}
+        <div className="text-center">
+          <p className="text-gray-300 mb-6">Ready to join our family of satisfied clients?</p>
+          <button className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors">
+            Start Your Journey With Us →
           </button>
         </div>
       </div>

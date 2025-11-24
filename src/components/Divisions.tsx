@@ -6,7 +6,7 @@ export default function Divisions() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-24">
           <h2 className="text-6xl md:text-7xl font-bold text-white mb-6 tracking-tight">
-            Our <span className="bg-gradient-to-r from-blue-300 via-white to-gray-400 bg-clip-text text-transparent">Three Divisions</span>
+            Our <span className="text-gray-100">Three Divisions</span>
           </h2>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto font-light">
             Comprehensive solutions designed to transform your business

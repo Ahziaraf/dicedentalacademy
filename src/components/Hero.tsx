@@ -191,7 +191,7 @@ export default function Hero() {
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight leading-tight">
             Global Excellence in
             <br />
-            <span className="bg-gradient-to-r from-white via-gray-300 to-gray-500 bg-clip-text text-transparent">
+            <span className="text-gray-100">
               Business Solutions
             </span>
           </h1>

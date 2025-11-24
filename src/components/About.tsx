@@ -6,7 +6,7 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="mb-24">
           <h2 className="text-6xl md:text-7xl font-bold text-white mb-6 tracking-tight">
-            About <span className="bg-gradient-to-r from-blue-300 via-white to-gray-400 bg-clip-text text-transparent">Traydia LLC</span>
+            About <span className="text-gray-100">Traydia LLC</span>
           </h2>
           <p className="text-lg text-gray-300 max-w-3xl leading-relaxed font-light">
             Founded with a vision to revolutionize global business solutions, Traydia LLC brings together expertise in customer relations, technology development, and creative media services under one unified platform.

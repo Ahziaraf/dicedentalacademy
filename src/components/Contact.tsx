@@ -32,7 +32,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-24">
           <h2 className="text-6xl md:text-7xl font-bold text-white mb-6 tracking-tight">
-            Get in <span className="bg-gradient-to-r from-blue-300 via-white to-gray-400 bg-clip-text text-transparent">Touch</span>
+            Get in <span className="text-gray-100">Touch</span>
           </h2>
           <p className="text-lg text-gray-300 max-w-3xl mx-auto font-light">
             Ready to elevate your business? Contact our team today and discover how Traydia LLC can transform your operations.
