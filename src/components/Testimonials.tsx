@@ -63,10 +63,10 @@ const testimonials: Testimonial[] = [
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <div className="bg-[#2a2a2a]  p-8 rounded-xl hover:border-gray-500 transition-all h-full flex flex-col">
+    <div className="bg-gray-300 p-8 rounded-xl hover:bg-gray-400 transition-all h-full flex flex-col border border-gray-200">
       {/* Quote icon */}
       <div className="mb-4">
-        <Quote size={24} className="text-white/30" />
+        <Quote size={24} className="text-black/30" />
       </div>
       
       {/* Rating */}
@@ -77,18 +77,18 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
       </div>
 
       {/* Content */}
-      <p className="text-gray-300 leading-relaxed flex-grow mb-6 italic">
+      <p className="text-gray-700 leading-relaxed flex-grow mb-6 italic">
         {testimonial.content}
       </p>
 
       {/* Avatar and info */}
       <div className="flex items-center gap-3 mt-auto">
-        <div className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center font-semibold text-sm">
+        <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-semibold text-sm">
           {testimonial.avatar}
         </div>
         <div>
-          <h4 className="text-white font-semibold">{testimonial.name}</h4>
-          <p className="text-gray-400 text-sm">{testimonial.role}</p>
+          <h4 className="text-black font-semibold">{testimonial.name}</h4>
+          <p className="text-gray-600 text-sm">{testimonial.role}</p>
         </div>
       </div>
     </div>
@@ -146,24 +146,24 @@ function CounterStat({ value, label, suffix = '' }: { value: number; label: stri
 
   return (
     <div ref={ref} className="text-center">
-      <div className="text-3xl font-bold text-white mb-1">
+      <div className="text-3xl font-bold text-black mb-1">
         {count}{suffix}
       </div>
-      <div className="text-gray-400 text-sm">{label}</div>
+      <div className="text-gray-600 text-sm">{label}</div>
     </div>
   );
 }
 
 export default function Testimonials() {
   return (
-    <section className="py-24 bg-[#1a1a1a]">
+    <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-4">
+        <div className="text-center mb-8 md:mb-16">
+          <h2 className="text-2xl md:text-6xl font-bold text-black mb-4">
             What Our Clients Say
           </h2>
-          <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+          <p className="text-sm md:text-lg text-gray-600 max-w-2xl mx-auto">
             Trusted by leading companies worldwide for exceptional service quality and transformative results.
           </p>
         </div>
@@ -176,7 +176,7 @@ export default function Testimonials() {
         </div>
 
         {/* Stats section */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 py-8 border-y border-gray-700">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 py-8 border-y border-black">
           <CounterStat value={500} label="Happy Clients" suffix="+" />
           <CounterStat value={98} label="Satisfaction Rate" suffix="%" />
           <CounterStat value={1000} label="Projects Delivered" suffix="+" />
@@ -185,7 +185,7 @@ export default function Testimonials() {
 
         {/* CTA */}
         <div className="text-center">
-          <p className="text-gray-300 mb-6">Ready to join our family of satisfied clients?</p>
+          <p className="text-gray-700 mb-6">Ready to join our family of satisfied clients?</p>
           <button className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors">
             Start Your Journey With Us →
           </button>

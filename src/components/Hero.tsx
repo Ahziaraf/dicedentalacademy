@@ -11,27 +11,28 @@ interface DivisionCardProps {
 
 function DivisionCard({ title, description, icon, logoPlaceholder, logoUrl }: DivisionCardProps) {
   return (
-    <div className="group bg-[#1a1a1a]  p-8 rounded-2xl hover:border-gray-500 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-black/50 cursor-pointer overflow-hidden">
-      <div className="relative mb-2">
+    <div className="group bg-gray-300 p-4 md:p-8 rounded-2xl hover:from-gray-50 hover:to-gray-100 transition-all duration-500 transform hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:shadow-gray-300/50 cursor-pointer overflow-hidden border border-gray-200 hover:border-gray-300 relative">
+      <div className="absolute inset-0 bg-gradient-to-br from-transparent to-gray-100/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      <div className="relative mb-6">
         {logoUrl ? (
           <div className="relative h-32 flex items-center justify-center">
             <img
               src={logoUrl}
               alt={title}
-              className="h-32 w-auto object-contain filter drop-shadow-xl group-hover:drop-shadow-2xl transition-all"
+              className="h-32 w-auto object-contain filter drop-shadow-lg group-hover:drop-shadow-2xl transition-all duration-500 group-hover:scale-110"
             />
           </div>
         ) : (
-          <div className="bg-[#2a2a2a] h-32 rounded-2xl flex items-center justify-center mx-auto group-hover:bg-[#333333] transition-all border border-gray-600">
+          <div className="bg-gradient-to-br from-gray-50 to-gray-100 h-32 rounded-2xl flex items-center justify-center mx-auto group-hover:from-gray-100 group-hover:to-gray-200 transition-all duration-500 border border-gray-200 group-hover:border-gray-300">
             <div className="text-center">
-              <div className="mb-2">{icon}</div>
-              <div className="text-xs font-semibold text-gray-300 tracking-wider">{logoPlaceholder}</div>
+              <div className="mb-2 transform group-hover:scale-110 transition-transform duration-500">{icon}</div>
+              <div className="text-xs font-semibold text-gray-700 tracking-wider">{logoPlaceholder}</div>
             </div>
           </div>
         )}
       </div>
-      <h3 className="text-xl font-bold text-white mb-2 tracking-tight">{title}</h3>
-      <p className="text-gray-300 leading-relaxed text-sm font-light">
+      <h3 className="text-xl font-bold text-gray-800 group-hover:text-black mb-3 tracking-tight transition-colors duration-300 relative">{title}</h3>
+      <p className="text-gray-600 group-hover:text-gray-700 leading-relaxed text-sm font-light transition-colors duration-300 relative">
         {description}
       </p>
     </div>
@@ -76,8 +77,8 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" className="relative min-h-screen pt-10 pb-6 flex items-center justify-center overflow-hidden bg-black">
-      {/* Video Background */}
+    <section id="home" className="relative min-h-screen pt-6 pb-4 md:pt-10 md:pb-6 flex items-center justify-center overflow-hidden bg-white ">
+      {/* Video Background
       <video
         ref={videoRef}
         autoPlay
@@ -90,40 +91,41 @@ export default function Hero() {
         Your browser does not support the video tag.
       </video>
       
-      {/* Black overlay */}
+      Black overlay
       <div className="absolute inset-0 bg-black/80 z-0"></div>
+      */}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center mt-18 md:mt-26">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center mt-18 md:mt-26">
         <div className="animate-fade-in-up">
-          <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-white mb-6 tracking-tight leading-tight mt-16 md:mt-0">
+          <h1 className="text-xl md:text-4xl lg:text-6xl font-bold text-black mb-4 md:mb-6 tracking-tight leading-tight mt-8 md:mt-0">
             EMPOWERING TOMORROWŚ 
             <br />
-            <span className="text-gray-100">
+            <span className="text-gray-900">
               INNOVATIONS
             </span>
           </h1>
 
-          <p className="text-lg md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-sm md:text-2xl text-gray-700 mb-6 md:mb-12 max-w-3xl mx-auto leading-relaxed">
             TRAYDIA LLC delivers world-class BPO, IT development, and media services
             to elevate your business globally
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <button className="group bg-white text-black px-8 py-4 rounded-full font-semibold hover:bg-gray-200 transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center mb-8 md:mb-16">
+            <button className="group bg-black text-white px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-black/90 transition-all transform hover:scale-105 flex items-center justify-center gap-2 text-sm sm:text-base">
               Get in Touch
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform sm:w-5 sm:h-5" />
             </button>
-            <button className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all">
-              Explore Our Services
+            <button className="border-2 border-black text-black px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-gray-100 transition-all text-sm sm:text-base">
+              Explore Our Services  
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 mt-8 md:mt-20">
             <div className="animate-fade-in-up stagger-1">
               <DivisionCard
                 title="TRAYDIA BPO"
                 description="Customer service, care, and client relations management for global businesses"
-                icon={<Globe size={32} className="text-white" />}
+                icon={<Globe size={32} className="text-gray-700" />}
                 logoPlaceholder="BPO"
                 logoUrl="/Traydia bpo logo.JPG"
               />
@@ -133,7 +135,7 @@ export default function Hero() {
               <DivisionCard
                 title="TRAYDIA DevWorks"
                 description="Cutting-edge IT and development services to power your digital transformation"
-                icon={<Code size={32} className="text-white" />}
+                icon={<Code size={32} className="text-gray-700" />}
                 logoPlaceholder="DEV"
                 logoUrl="/traydia DevWorks logo (4).png"
               />
@@ -143,7 +145,7 @@ export default function Hero() {
               <DivisionCard
                 title="TRAYDIA MediaWorks"
                 description="Professional video editing and graphic design to amplify your brand"
-                icon={<Video size={32} className="text-white" />}
+                icon={<Video size={32} className="text-gray-700" />}
                 logoPlaceholder="MEDIA"
                 logoUrl="/TRAYDIA MEDIA WORKS LOGO  copy.png"
               />
@@ -153,8 +155,8 @@ export default function Hero() {
       </div>
 
       <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
-          <div className="w-1.5 h-3 bg-white/50 rounded-full animate-scroll" />
+        <div className="w-6 h-10 border-2 border-gray-400 rounded-full flex items-start justify-center p-2">
+          <div className="w-1.5 h-3 bg-gray-500 rounded-full animate-scroll" />
         </div>
       </div>
     </section>

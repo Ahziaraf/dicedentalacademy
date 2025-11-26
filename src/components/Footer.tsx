@@ -4,7 +4,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#1a1a1a] border-t border-gray-700">
+    <footer className="bg-black border-t border-gray-800">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-16 pb-2">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div>
@@ -66,25 +66,25 @@ export default function Footer() {
             <div className="flex gap-4">
               <a
                 href="#"
-                className="bg-[#2a2a2a] w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all border border-gray-600"
+                className="w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all border"
               >
                 <Facebook size={20} />
               </a>
               <a
                 href="#"
-                className="bg-[#2a2a2a] w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all border border-gray-600"
+                className="w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all border"
               >
                 <Twitter size={20} />
               </a>
               <a
                 href="#"
-                className="bg-[#2a2a2a] w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all border border-gray-600"
+                className="w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all border"
               >
                 <Linkedin size={20} />
               </a>
               <a
                 href="mailto:info@traydia.com"
-                className="bg-[#2a2a2a] w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all border border-gray-600"
+                className="w-10 h-10 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-black transition-all border"
               >
                 <Mail size={20} />
               </a>
@@ -92,7 +92,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-gray-700 pt-8">
+        <div className="border-t border-gray-800 pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between">
             <p className="text-gray-400 text-sm">
               &copy; {currentYear} TRAYDIA LLC. All rights reserved.
