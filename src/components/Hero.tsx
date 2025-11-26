@@ -1,5 +1,6 @@
 import { ArrowRight, Globe, Code, Video } from 'lucide-react';
 import { useEffect, useRef, ReactNode } from 'react';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 interface DivisionCardProps {
   title: string;
@@ -7,11 +8,16 @@ interface DivisionCardProps {
   icon: ReactNode;
   logoPlaceholder: string;
   logoUrl?: string;
+  delay?: string;
 }
 
-function DivisionCard({ title, description, icon, logoPlaceholder, logoUrl }: DivisionCardProps) {
+function DivisionCard({ title, description, icon, logoPlaceholder, logoUrl, delay = '' }: DivisionCardProps) {
+  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.2 });
+  
   return (
-    <div className="group bg-gray-300 p-4 md:p-8 rounded-2xl hover:from-gray-50 hover:to-gray-100 transition-all duration-500 transform hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:shadow-gray-300/50 cursor-pointer overflow-hidden border border-gray-200 hover:border-gray-300 relative">
+    <div 
+      ref={elementRef}
+      className={`group bg-gray-300 p-4 md:p-8 rounded-2xl hover:from-gray-50 hover:to-gray-100 transition-all duration-500 transform hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:shadow-gray-300/50 cursor-pointer overflow-hidden border border-gray-200 hover:border-gray-300 relative scroll-fade-up ${isVisible ? 'visible' : ''} ${delay}`}>
       <div className="absolute inset-0 bg-gradient-to-br from-transparent to-gray-100/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
       <div className="relative mb-6">
         {logoUrl ? (
@@ -41,6 +47,9 @@ function DivisionCard({ title, description, icon, logoPlaceholder, logoUrl }: Di
 
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const titleAnimation = useScrollAnimation({ threshold: 0.1 });
+  const descriptionAnimation = useScrollAnimation({ threshold: 0.1 });
+  const buttonsAnimation = useScrollAnimation({ threshold: 0.1 });
 
   useEffect(() => {
     const video = videoRef.current;
@@ -77,7 +86,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" className="relative min-h-screen pt-6 pb-4 md:pt-10 md:pb-6 flex items-center justify-center overflow-hidden bg-white ">
+    <section id="home" className="relative min-h-screen pt-6 pb-4 md:pt-10 md:pb-6 flex items-center justify-center overflow-hidden bg-white">
       {/* Video Background
       <video
         ref={videoRef}
@@ -96,8 +105,11 @@ export default function Hero() {
       */}
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center mt-18 md:mt-26">
-        <div className="animate-fade-in-up">
-          <h1 className="text-xl md:text-4xl lg:text-6xl font-bold text-black mb-4 md:mb-6 tracking-tight leading-tight mt-8 md:mt-0">
+        <div>
+          <h1 
+            ref={titleAnimation.elementRef}
+            className={`text-xl md:text-4xl lg:text-6xl font-bold text-black mb-4 md:mb-6 tracking-tight leading-tight mt-16 md:mt-0 scroll-fade-up ${titleAnimation.isVisible ? 'visible' : ''}`}
+          >
             EMPOWERING TOMORROWŚ 
             <br />
             <span className="text-gray-900">
@@ -105,51 +117,60 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="text-sm md:text-2xl text-gray-700 mb-6 md:mb-12 max-w-3xl mx-auto leading-relaxed">
+          <p 
+            ref={descriptionAnimation.elementRef}
+            className={`text-sm md:text-2xl text-gray-700 mb-6 md:mb-12 max-w-3xl mx-auto leading-relaxed scroll-fade-up stagger-1 ${descriptionAnimation.isVisible ? 'visible' : ''}`}
+          >
             TRAYDIA LLC delivers world-class BPO, IT development, and media services
             to elevate your business globally
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center mb-8 md:mb-16">
-            <button className="group bg-black text-white px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-black/90 transition-all transform hover:scale-105 flex items-center justify-center gap-2 text-sm sm:text-base">
+          <div 
+            ref={buttonsAnimation.elementRef}
+            className={`flex flex-col sm:flex-row gap-3 md:gap-4 justify-center mb-8 md:mb-16 scroll-fade-up stagger-2 ${buttonsAnimation.isVisible ? 'visible' : ''}`}
+          >
+            <button 
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              className="group bg-black text-white px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-black/90 transition-all transform hover:scale-105 flex items-center justify-center gap-2 text-sm sm:text-base"
+            >
               Get in Touch
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform sm:w-5 sm:h-5" />
             </button>
-            <button className="border-2 border-black text-black px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-gray-100 transition-all text-sm sm:text-base">
+            <button 
+              onClick={() => document.getElementById('divisions')?.scrollIntoView({ behavior: 'smooth' })}
+              className="border-2 border-black text-black px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-gray-100 transition-all text-sm sm:text-base"
+            >
               Explore Our Services  
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 mt-8 md:mt-20">
-            <div className="animate-fade-in-up stagger-1">
-              <DivisionCard
-                title="TRAYDIA BPO"
-                description="Customer service, care, and client relations management for global businesses"
-                icon={<Globe size={32} className="text-gray-700" />}
-                logoPlaceholder="BPO"
-                logoUrl="/Traydia bpo logo.JPG"
-              />
-            </div>
+            <DivisionCard
+              title="TRAYDIA BPO"
+              description="Customer service, care, and client relations management for global businesses"
+              icon={<Globe size={32} className="text-gray-700" />}
+              logoPlaceholder="BPO"
+              logoUrl="/Traydia bpo logo.JPG"
+              delay="stagger-1"
+            />
 
-            <div className="animate-fade-in-up stagger-2">
-              <DivisionCard
-                title="TRAYDIA DevWorks"
-                description="Cutting-edge IT and development services to power your digital transformation"
-                icon={<Code size={32} className="text-gray-700" />}
-                logoPlaceholder="DEV"
-                logoUrl="/traydia DevWorks logo (4).png"
-              />
-            </div>
+            <DivisionCard
+              title="TRAYDIA DevWorks"
+              description="Cutting-edge IT and development services to power your digital transformation"
+              icon={<Code size={32} className="text-gray-700" />}
+              logoPlaceholder="DEV"
+              logoUrl="/traydia DevWorks logo (4).png"
+              delay="stagger-2"
+            />
 
-            <div className="animate-fade-in-up stagger-3">
-              <DivisionCard
-                title="TRAYDIA MediaWorks"
-                description="Professional video editing and graphic design to amplify your brand"
-                icon={<Video size={32} className="text-gray-700" />}
-                logoPlaceholder="MEDIA"
-                logoUrl="/TRAYDIA MEDIA WORKS LOGO  copy.png"
-              />
-            </div>
+            <DivisionCard
+              title="TRAYDIA MediaWorks"
+              description="Professional video editing and graphic design to amplify your brand"
+              icon={<Video size={32} className="text-gray-700" />}
+              logoPlaceholder="MEDIA"
+              logoUrl="/TRAYDIA MEDIA WORKS LOGO  copy.png"
+              delay="stagger-3"
+            />
           </div>
         </div>
       </div>

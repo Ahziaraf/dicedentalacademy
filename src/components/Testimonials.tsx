@@ -1,5 +1,6 @@
 import { Star, Quote } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 interface Testimonial {
   name: string;
@@ -62,8 +63,13 @@ const testimonials: Testimonial[] = [
 ];
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
+  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.2 });
+  
   return (
-    <div className="bg-gray-300 p-8 rounded-xl hover:bg-gray-400 transition-all h-full flex flex-col border border-gray-200">
+    <div 
+      ref={elementRef}
+      className={`bg-gray-300 p-8 rounded-xl hover:bg-gray-400 transition-all h-full flex flex-col border border-gray-200 scroll-fade-up ${isVisible ? 'visible' : ''}`}
+    >
       {/* Quote icon */}
       <div className="mb-4">
         <Quote size={24} className="text-black/30" />
@@ -155,15 +161,22 @@ function CounterStat({ value, label, suffix = '' }: { value: number; label: stri
 }
 
 export default function Testimonials() {
+  const titleAnimation = useScrollAnimation({ threshold: 0.1 });
+  const statsAnimation = useScrollAnimation({ threshold: 0.2 });
+  const ctaAnimation = useScrollAnimation({ threshold: 0.2 });
+
   return (
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-8 md:mb-16">
-          <h2 className="text-2xl md:text-6xl font-bold text-black mb-4">
+          <h2 
+            ref={titleAnimation.elementRef}
+            className={`text-2xl md:text-6xl font-bold text-black mb-4 scroll-fade-up ${titleAnimation.isVisible ? 'visible' : ''}`}
+          >
             What Our Clients Say
           </h2>
-          <p className="text-sm md:text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className={`text-sm md:text-lg text-gray-600 max-w-2xl mx-auto scroll-fade-up stagger-1 ${titleAnimation.isVisible ? 'visible' : ''}`}>
             Trusted by leading companies worldwide for exceptional service quality and transformative results.
           </p>
         </div>
@@ -176,7 +189,10 @@ export default function Testimonials() {
         </div>
 
         {/* Stats section */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 py-8 border-y border-black">
+        <div 
+          ref={statsAnimation.elementRef}
+          className={`grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 py-8 border-y border-black scroll-fade-up ${statsAnimation.isVisible ? 'visible' : ''}`}
+        >
           <CounterStat value={500} label="Happy Clients" suffix="+" />
           <CounterStat value={98} label="Satisfaction Rate" suffix="%" />
           <CounterStat value={1000} label="Projects Delivered" suffix="+" />
@@ -184,7 +200,10 @@ export default function Testimonials() {
         </div>
 
         {/* CTA */}
-        <div className="text-center">
+        <div 
+          ref={ctaAnimation.elementRef}
+          className={`text-center scroll-fade-up ${ctaAnimation.isVisible ? 'visible' : ''}`}
+        >
           <p className="text-gray-700 mb-6">Ready to join our family of satisfied clients?</p>
           <button className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors">
             Start Your Journey With Us →

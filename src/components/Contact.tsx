@@ -1,7 +1,15 @@
 import { Mail, Phone, MapPin, Send, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 export default function Contact() {
+  const titleAnimation = useScrollAnimation({ threshold: 0.1 });
+  const emailCard = useScrollAnimation({ threshold: 0.2 });
+  const phoneCard = useScrollAnimation({ threshold: 0.2 });
+  const whatsappCard = useScrollAnimation({ threshold: 0.2 });
+  const locationCard = useScrollAnimation({ threshold: 0.2 });
+  const hoursCard = useScrollAnimation({ threshold: 0.2 });
+  const formAnimation = useScrollAnimation({ threshold: 0.2 });
   const [formData, setFormData] = useState({
     name: '',
     company: '',
@@ -31,20 +39,26 @@ export default function Contact() {
     <section id="contact" className="py-12 md:py-32 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="text-center mb-8 md:mb-24">
-          <h2 className="text-2xl md:text-7xl font-bold text-black mb-3 md:mb-6 tracking-tight">
+          <h2 
+            ref={titleAnimation.elementRef}
+            className={`text-2xl md:text-7xl font-bold text-black mb-3 md:mb-6 tracking-tight scroll-fade-up ${titleAnimation.isVisible ? 'visible' : ''}`}
+          >
             Get in <span className="text-gray-900">Touch</span>
           </h2>
-          <p className="text-sm md:text-lg text-gray-700 max-w-3xl mx-auto font-light">
+          <p className={`text-sm md:text-lg text-gray-700 max-w-3xl mx-auto font-light scroll-fade-up stagger-1 ${titleAnimation.isVisible ? 'visible' : ''}`}>
             Ready to elevate your business? Contact our team today and discover how TRAYDIA LLC can transform your operations.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16">
-          <div className="animate-slide-in-left">
-            <h3 className="text-xl md:text-4xl font-bold text-black mb-6 md:mb-12">Contact Information</h3>
+          <div>
+            <h3 className={`text-xl md:text-4xl font-bold text-black mb-6 md:mb-12 scroll-fade-up ${emailCard.isVisible ? 'visible' : ''}`}>Contact Information</h3>
 
             <div className="space-y-8 mb-12">
-              <div className="flex gap-5 animate-fade-in-up stagger-1">
+              <div 
+                ref={emailCard.elementRef}
+                className={`flex gap-5 scroll-fade-up stagger-1 ${emailCard.isVisible ? 'visible' : ''}`}
+              >
                 <div className="bg-white w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0 border border-gray-300 hover:border-gray-500 hover:bg-gray-50 transition-all duration-300">
                   <Mail size={32} className="text-gray-700" />
                 </div>
@@ -54,7 +68,10 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="flex gap-5 animate-fade-in-up stagger-2">
+              <div 
+                ref={phoneCard.elementRef}
+                className={`flex gap-5 scroll-fade-up stagger-2 ${phoneCard.isVisible ? 'visible' : ''}`}
+              >
                 <div className="bg-white w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0 border border-gray-300 hover:border-gray-500 hover:bg-gray-50 transition-all duration-300">
                   <Phone size={32} className="text-gray-700" />
                 </div>
@@ -64,7 +81,10 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="flex gap-5 animate-fade-in-up stagger-3">
+              <div 
+                ref={whatsappCard.elementRef}
+                className={`flex gap-5 scroll-fade-up stagger-3 ${whatsappCard.isVisible ? 'visible' : ''}`}
+              >
                 <div className="bg-white w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0 border border-gray-300 hover:border-gray-500 hover:bg-gray-50 transition-all duration-300">
                   <MessageCircle size={32} className="text-gray-700" />
                 </div>
@@ -74,7 +94,10 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="flex gap-5 animate-fade-in-up stagger-4">
+              <div 
+                ref={locationCard.elementRef}
+                className={`flex gap-5 scroll-fade-up stagger-4 ${locationCard.isVisible ? 'visible' : ''}`}
+              >
                 <div className="bg-white w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0 border border-gray-300 hover:border-gray-500 hover:bg-gray-50 transition-all duration-300">
                   <MapPin size={32} className="text-gray-700" />
                 </div>
@@ -86,7 +109,10 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="bg-gray-300 border-2  p-5 md:p-8 rounded-3xl animate-scale-in">
+            <div 
+              ref={hoursCard.elementRef}
+              className={`bg-gray-300 border-2 p-5 md:p-8 rounded-3xl scroll-scale ${hoursCard.isVisible ? 'visible' : ''}`}
+            >
               <h4 className="text-lg md:text-2xl font-bold text-black mb-6">Business Hours</h4>
               <div className="space-y-3 text-sm md:text-base text-gray-700 font-light">
                 <p>Monday - Friday: 9:00 AM - 6:00 PM PST</p>
@@ -96,7 +122,10 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="bg-white border border-gray-300 p-12 rounded-3xl animate-slide-in-right">
+          <div 
+            ref={formAnimation.elementRef}
+            className={`bg-white border border-gray-300 p-12 rounded-3xl scroll-slide-right ${formAnimation.isVisible ? 'visible' : ''}`}
+          >
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-black font-semibold mb-3 text-sm tracking-wide">
