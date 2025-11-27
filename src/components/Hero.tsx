@@ -87,22 +87,21 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative min-h-screen pt-6 pb-4 md:pt-10 md:pb-6 flex items-center justify-center overflow-hidden bg-white">
-      {/* Video Background
-      <video
-        ref={videoRef}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover opacity-80"
-      >
-        <source src="/bg-video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-      
-      Black overlay
-      <div className="absolute inset-0 bg-black/80 z-0"></div>
-      */}
+      {/* Video Background */}
+      <div className="absolute inset-0 overflow-hidden hidden md:block">
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover opacity-80"
+          style={{ objectPosition: 'left center' }}
+        >
+          <source src="/bg-video.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center mt-18 md:mt-26">
         <div>
