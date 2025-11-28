@@ -5,14 +5,14 @@ export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed w-full z-50 bg-[#1a1a1a] ">
+    <nav className="fixed w-full z-50 bg-[#1a1a1a] overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-2 pr-4 md:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-16 md:h-auto md:py-2">
           <div className="flex items-center">
             <img
               src="/main_logo.png"
               alt="TRAYDIA LLC"
-              className="h-[100px] w-auto"
+              className="h-12 md:h-[100px] w-auto"
             />
           </div>
 

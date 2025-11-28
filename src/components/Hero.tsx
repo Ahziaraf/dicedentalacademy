@@ -88,7 +88,7 @@ export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen pt-6 pb-4 md:pt-10 md:pb-6 flex items-center justify-center overflow-hidden bg-white">
       {/* Video Background */}
-      <div className="absolute inset-0 overflow-hidden ">
+      <div className="absolute inset-0 overflow-hidden hidden md:block">
         <video
           ref={videoRef}
           autoPlay
