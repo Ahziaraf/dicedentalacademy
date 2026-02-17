@@ -1,22 +1,29 @@
-import Hero from './components/Hero';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navigation from './components/Navigation';
-import About from './components/About';
-import Divisions from './components/Divisions';
-import Testimonials from './components/Testimonials';
-import Contact from './components/Contact';
 import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import CoursesPage from './pages/CoursesPage';
+import AboutPage from './pages/AboutPage';
+import FacultyPage from './pages/FacultyPage';
+import FacilitiesPage from './pages/FacilitiesPage';
+import ContactPage from './pages/ContactPage';
 
 function App() {
   return (
-    <div className="min-h-screen bg-white overflow-x-hidden">
-      <Navigation />
-      <Hero />
-      <About />
-      <Divisions />
-      <Testimonials />
-      <Contact />
-      <Footer />
-    </div>
+    <BrowserRouter>
+      <div className="min-h-screen bg-white overflow-x-hidden">
+        <Navigation />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/courses" element={<CoursesPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/faculty" element={<FacultyPage />} />
+          <Route path="/facilities" element={<FacilitiesPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+        </Routes>
+        <Footer />
+      </div>
+    </BrowserRouter>
   );
 }
 

@@ -1,44 +1,37 @@
-import { ArrowRight, Globe, Code, Video } from 'lucide-react';
+import { ArrowRight, Microscope, GraduationCap, Globe2, Sparkles, BookOpen, Beaker } from 'lucide-react';
 import { useEffect, useRef, ReactNode } from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { useNavigate } from 'react-router-dom';
 
-interface DivisionCardProps {
+interface HighlightCardProps {
   title: string;
   description: string;
   icon: ReactNode;
-  logoPlaceholder: string;
-  logoUrl?: string;
   delay?: string;
+  featured?: boolean;
+  animationType?: 'slide-left' | 'slide-right' | 'scale' | 'fade-up';
 }
 
-function DivisionCard({ title, description, icon, logoPlaceholder, logoUrl, delay = '' }: DivisionCardProps) {
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.2 });
+function HighlightCard({ title, description, icon, delay = '', featured = false, animationType = 'fade-up' }: HighlightCardProps) {
+  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.2, triggerOnce: false });
+  
+  const animationClass = animationType === 'slide-left' ? 'scroll-slide-left' : 
+                         animationType === 'slide-right' ? 'scroll-slide-right' :
+                         animationType === 'scale' ? 'scroll-scale' :
+                         'scroll-fade-up';
   
   return (
     <div 
       ref={elementRef}
-      className={`group bg-gray-300 p-4 md:p-8 rounded-2xl hover:from-gray-50 hover:to-gray-100 transition-all duration-500 transform hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:shadow-gray-300/50 cursor-pointer overflow-hidden border border-gray-200 hover:border-gray-300 relative scroll-fade-up ${isVisible ? 'visible' : ''} ${delay}`}>
-      <div className="absolute inset-0 bg-gradient-to-br from-transparent to-gray-100/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-      <div className="relative mb-6">
-        {logoUrl ? (
-          <div className="relative h-32 flex items-center justify-center">
-            <img
-              src={logoUrl}
-              alt={title}
-              className="h-32 w-auto object-contain filter drop-shadow-lg group-hover:drop-shadow-2xl transition-all duration-500 group-hover:scale-110"
-            />
-          </div>
-        ) : (
-          <div className="bg-gradient-to-br from-gray-50 to-gray-100 h-32 rounded-2xl flex items-center justify-center mx-auto group-hover:from-gray-100 group-hover:to-gray-200 transition-all duration-500 border border-gray-200 group-hover:border-gray-300">
-            <div className="text-center">
-              <div className="mb-2 transform group-hover:scale-110 transition-transform duration-500">{icon}</div>
-              <div className="text-xs font-semibold text-gray-700 tracking-wider">{logoPlaceholder}</div>
-            </div>
-          </div>
-        )}
+      className={`group bg-gradient-to-br from-[#e6f7f9] to-white hover:from-[#085567] hover:to-[#064451] p-6 md:p-8 rounded-2xl transition-all duration-500 transform hover:scale-105 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#085567]/50 cursor-pointer overflow-hidden border border-[#99dde6] hover:border-[#085567] relative ${animationClass} ${isVisible ? 'visible' : ''} ${delay}`}>
+      <div className="absolute inset-0 bg-gradient-to-br from-transparent to-[#064451]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      <div className="relative mb-4">
+        <div className="bg-gradient-to-br from-[#cceef2] to-[#e6f7f9] group-hover:from-[#085567] group-hover:to-[#0a6b7d] w-16 h-16 rounded-xl flex items-center justify-center transition-all duration-500">
+          {icon}
+        </div>
       </div>
-      <h3 className="text-xl font-bold text-gray-800 group-hover:text-black mb-3 tracking-tight transition-colors duration-300 relative">{title}</h3>
-      <p className="text-gray-600 group-hover:text-gray-700 leading-relaxed text-sm font-light transition-colors duration-300 relative">
+      <h3 className="text-xl font-bold text-black group-hover:text-white mb-3 tracking-tight transition-colors duration-300 relative">{title}</h3>
+      <p className="text-black group-hover:text-white/90 leading-relaxed text-sm font-light transition-colors duration-300 relative">
         {description}
       </p>
     </div>
@@ -50,6 +43,7 @@ export default function Hero() {
   const titleAnimation = useScrollAnimation({ threshold: 0.1 });
   const descriptionAnimation = useScrollAnimation({ threshold: 0.1 });
   const buttonsAnimation = useScrollAnimation({ threshold: 0.1 });
+  const navigate = useNavigate();
 
   useEffect(() => {
     const video = videoRef.current;
@@ -86,42 +80,47 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" className="relative min-h-screen pt-6 pb-4 md:pt-10 md:pb-6 flex items-center justify-center overflow-hidden bg-white">
+    <section id="home" className="relative min-h-screen pt-32 md:pt-40 pb-12 md:pb-16 flex items-center justify-center overflow-hidden">
       {/* Video Background */}
-      <div className="absolute inset-0 overflow-hidden hidden md:block">
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-80"
-          style={{ objectPosition: 'left center' }}
-        >
-          <source src="/bg-video.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+      >
+        <source src="/dental-clinic.mp4" type="video/mp4" />
+      </video>
+
+      {/* Overlay for text readability */}
+      <div className="absolute inset-0 bg-black/40"></div>
+
+      {/* Decorative background pattern */}
+      <div className="absolute inset-0 overflow-hidden opacity-10">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-white rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-72 h-72 bg-white rounded-full mix-blend-multiply filter blur-3xl animate-pulse delay-1000"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center mt-18 md:mt-26">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 lg:px-8 text-center">
         <div>
           <h1 
             ref={titleAnimation.elementRef}
-            className={`text-xl md:text-4xl lg:text-6xl font-bold text-black mb-4 md:mb-6 tracking-tight leading-tight mt-16 md:mt-0 scroll-fade-up ${titleAnimation.isVisible ? 'visible' : ''}`}
+            className={`scroll-fade-up ${titleAnimation.isVisible ? 'visible' : ''}`}
           >
-            EMPOWERING TOMORROWŚ 
-            <br />
-            <span className="text-gray-900">
-              INNOVATIONS
-            </span>
+            <div className="text-xl md:text-3xl lg:text-4xl font-bold text-[#00BCD4] mb-3 md:mb-4 tracking-tight leading-tight drop-shadow-2xl hover:text-[#26C6DA] transition-colors duration-300 cursor-pointer">
+              DICE Dental Academy
+            </div>
+            <div className="text-3xl md:text-5xl lg:text-7xl font-extrabold bg-gradient-to-r from-white via-[#cceef2] to-white bg-clip-text text-transparent tracking-tight leading-[1.1] mb-4 md:mb-6 drop-shadow-2xl hover:from-[#26C6DA] hover:via-white hover:to-[#26C6DA] transition-all duration-500 cursor-pointer">
+              Shaping Skilled Dentists<br />for Pakistan & the World
+            </div>
           </h1>
 
           <p 
             ref={descriptionAnimation.elementRef}
-            className={`text-sm md:text-2xl text-gray-700 mb-6 md:mb-12 max-w-3xl mx-auto leading-relaxed scroll-fade-up stagger-1 ${descriptionAnimation.isVisible ? 'visible' : ''}`}
+            className={`text-sm md:text-lg text-white/90 mb-6 md:mb-8 max-w-4xl mx-auto leading-relaxed font-normal drop-shadow-lg scroll-fade-up stagger-1 ${descriptionAnimation.isVisible ? 'visible' : ''}`}
           >
-            TRAYDIA LLC delivers world-class BPO, IT development, and media services
-            to elevate your business globally
+            Located in F-8 Markaz, Islamabad | Advanced Clinical & International Dental Training
           </p>
 
           <div 
@@ -129,54 +128,86 @@ export default function Hero() {
             className={`flex flex-col sm:flex-row gap-3 md:gap-4 justify-center mb-8 md:mb-16 scroll-fade-up stagger-2 ${buttonsAnimation.isVisible ? 'visible' : ''}`}
           >
             <button 
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="group bg-black text-white px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-black/90 transition-all transform hover:scale-105 flex items-center justify-center gap-2 text-sm sm:text-base"
+              onClick={() => navigate('/courses')}
+              className="group bg-[#085567] text-white px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-[#064451] hover:shadow-xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 flex items-center justify-center gap-2 text-sm sm:text-base shadow-lg"
             >
-              Get in Touch
+              Explore Courses
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform sm:w-5 sm:h-5" />
             </button>
             <button 
-              onClick={() => document.getElementById('divisions')?.scrollIntoView({ behavior: 'smooth' })}
-              className="border-2 border-black text-black px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-gray-100 transition-all text-sm sm:text-base"
+              onClick={() => navigate('/contact')}
+              className="bg-white text-[#043239] px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-[#064451] hover:text-white hover:shadow-2xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 text-sm sm:text-base shadow-lg border-2 border-white"
             >
-              Explore Our Services  
+              Apply Now
+            </button>
+            <button 
+              onClick={() => navigate('/contact')}
+              className="bg-white text-[#043239] px-6 py-3 sm:px-8 sm:py-4 rounded-full font-semibold hover:bg-[#cceef2] hover:shadow-lg transition-all duration-300 border border-[#66ccd9] hover:border-[#66ccd9] transform hover:scale-105 hover:-translate-y-1 text-sm sm:text-base shadow-md"
+            >
+              Book Counseling
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 mt-8 md:mt-20">
-            <DivisionCard
-              title="TRAYDIA BPO"
-              description="Customer service, care, and client relations management for global businesses"
-              icon={<Globe size={32} className="text-gray-700" />}
-              logoPlaceholder="BPO"
-              logoUrl="/Traydia bpo logo.JPG"
+          <div className="mt-12 md:mt-16 text-center">
+            <h2 className="text-2xl md:text-4xl font-bold text-white mb-3 md:mb-4 drop-shadow-lg">
+              Why Choose DICE Dental Academy?
+            </h2>
+            <p className="text-sm md:text-lg text-white/90 max-w-3xl mx-auto drop-shadow-lg">
+              We offer a unique blend of practical training, expert guidance, and international standards
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 mt-8 md:mt-12">
+            <HighlightCard
+              title="Hands-On Clinical Training"
+              description="Real patient exposure combined with mannequin-based practice for comprehensive skill development"
+              icon={<Microscope size={32} className="text-[#085567]" />}
               delay="stagger-1"
+              animationType="slide-left"
             />
 
-            <DivisionCard
-              title="TRAYDIA DevWorks"
-              description="Cutting-edge IT and development services to power your digital transformation"
-              icon={<Code size={32} className="text-gray-700" />}
-              logoPlaceholder="DEV"
-              logoUrl="/traydia DevWorks logo (4).png"
+            <HighlightCard
+              title="International Preparation"
+              description="Expert guidance for ORE, Abu Dhabi, Canada, USA, and BDE licensing examinations"
+              icon={<Globe2 size={32} className="text-[#085567]" />}
               delay="stagger-2"
+              animationType="scale"
             />
 
-            <DivisionCard
-              title="TRAYDIA MediaWorks"
-              description="Professional video editing and graphic design to amplify your brand"
-              icon={<Video size={32} className="text-gray-700" />}
-              logoPlaceholder="MEDIA"
-              logoUrl="/TRAYDIA MEDIA WORKS LOGO  copy.png"
+            <HighlightCard
+              title="Postgraduate Excellence"
+              description="Advanced diplomas in Orthodontics, Aesthetic Dentistry, and specialized clinical courses"
+              icon={<GraduationCap size={32} className="text-[#085567]" />}
               delay="stagger-3"
+              animationType="slide-right"
             />
           </div>
-        </div>
-      </div>
 
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-gray-400 rounded-full flex items-start justify-center p-2">
-          <div className="w-1.5 h-3 bg-gray-500 rounded-full animate-scroll" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8 mt-6 md:mt-12">
+            <HighlightCard
+              title="Mannequin-Based & Patient-Based Training"
+              description="Practice techniques in a safe environment before working with real patients"
+              icon={<Beaker size={32} className="text-[#085567]" />}
+              delay="stagger-1"
+              animationType="slide-left"
+            />
+
+            <HighlightCard
+              title="Career Counseling & Mentorship"
+              description="Personalized guidance to help you achieve your career goals in dentistry"
+              icon={<BookOpen size={32} className="text-[#085567]" />}
+              delay="stagger-2"
+              animationType="scale"
+            />
+
+            <HighlightCard
+              title="Our Promise"
+              description="Learn Locally. Practice Confidently. Qualify Globally."
+              icon={<Sparkles size={32} className="text-[#085567]" />}
+              delay="stagger-3"
+              animationType="slide-right"
+            />
+          </div>
         </div>
       </div>
     </section>

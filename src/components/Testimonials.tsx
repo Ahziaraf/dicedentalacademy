@@ -1,6 +1,7 @@
 import { Star, Quote } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { useNavigate } from 'react-router-dom';
 
 interface Testimonial {
   name: string;
@@ -13,62 +14,62 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
   {
-    name: "Sarah Mitchell",
-    company: "TechFlow Industries",
-    role: "Operations Director",
-    content: "TRAYDIA's BPO services transformed our customer support. The quality is exceptional and the team is incredibly responsive. Highly recommended!",
+    name: "Dr. Ayesha Khan",
+    company: "ORE Qualified",
+    role: "Orthodontics Graduate",
+    content: "DICE Dental Academy transformed my career. The hands-on training and dedicated faculty helped me pass ORE Part 2 on my first attempt. Now practicing in London!",
     rating: 5,
-    avatar: "SM"
+    avatar: "AK"
   },
   {
-    name: "James Chen",
-    company: "Digital Enterprises Inc.",
-    role: "CTO",
-    content: "Their DevWorks division delivered our entire platform ahead of schedule. Professional, skilled, and a pleasure to work with throughout the project.",
+    name: "Dr. Ahmed Hassan",
+    company: "Abu Dhabi Licensed",
+    role: "Aesthetic Dentistry Specialist",
+    content: "The practical exposure at DICE was exceptional. From mannequin practice to real patient cases, everything prepared me perfectly for international licensing exams.",
     rating: 5,
-    avatar: "JC"
+    avatar: "AH"
   },
   {
-    name: "Emma Rodriguez",
-    company: "Creative Brands Co.",
-    role: "Marketing Manager",
-    content: "TRAYDIA MediaWorks created stunning video content that elevated our brand significantly. The creative team truly understands storytelling.",
+    name: "Dr. Fatima Malik",
+    company: "HSA Program Graduate",
+    role: "Smile Design Specialist",
+    content: "The one-year aesthetic dentistry program with HSA collaboration gave me skills that immediately elevated my practice. Worth every moment!",
     rating: 5,
-    avatar: "ER"
+    avatar: "FM"
   },
   {
-    name: "Michael Patel",
-    company: "Global Solutions Ltd.",
-    role: "Managing Director",
-    content: "Partnering with TRAYDIA LLC gave us access to world-class services across all divisions. They're a true one-stop solution for business excellence.",
+    name: "Dr. Usman Ali",
+    company: "Canada Pathway",
+    role: "PG Orthodontics",
+    content: "DICE's comprehensive approach to international exam preparation and clinical training made my journey to Canadian licensing smooth and successful.",
     rating: 5,
-    avatar: "MP"
+    avatar: "UA"
   },
   {
-    name: "Lisa Anderson",
-    company: "Innovation Partners",
-    role: "CEO",
-    content: "The professionalism and dedication TRAYDIA brings to every project is outstanding. They've become an integral part of our success story.",
+    name: "Dr. Sarah Iqbal",
+    company: "UK Practicing Dentist",
+    role: "Dental Surgeon",
+    content: "The faculty's expertise and the state-of-the-art facilities at F-8 Markaz provided an ideal learning environment. Highly recommend DICE to all aspiring dentists.",
     rating: 5,
-    avatar: "LA"
+    avatar: "SI"
   },
   {
-    name: "David Thompson",
-    company: "Enterprise Group",
-    role: "VP Business Development",
-    content: "Outstanding service quality and competitive pricing. TRAYDIA LLC consistently delivers results that exceed expectations.",
+    name: "Dr. Hassan Raza",
+    company: "BDE Certified",
+    role: "Prosthodontics",
+    content: "From career counseling to mock exams and clinical mentoring, DICE supported me every step of the way. Their international collaboration made all the difference.",
     rating: 5,
-    avatar: "DT"
+    avatar: "HR"
   }
 ];
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
-  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.2 });
+  const { elementRef, isVisible } = useScrollAnimation({ threshold: 0.2, triggerOnce: false });
   
   return (
     <div 
       ref={elementRef}
-      className={`bg-gray-300 p-8 rounded-xl hover:bg-gray-400 transition-all h-full flex flex-col border border-gray-200 scroll-fade-up ${isVisible ? 'visible' : ''}`}
+      className={`bg-[#66ccd9] p-8 rounded-xl hover:bg-[#66ccd9] transition-all h-full flex flex-col border border-[#99dde6] scroll-scale ${isVisible ? 'visible' : ''}`}
     >
       {/* Quote icon */}
       <div className="mb-4">
@@ -83,7 +84,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
       </div>
 
       {/* Content */}
-      <p className="text-gray-700 leading-relaxed flex-grow mb-6 italic">
+      <p className="text-[#064451] leading-relaxed flex-grow mb-6 italic">
         {testimonial.content}
       </p>
 
@@ -94,7 +95,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         </div>
         <div>
           <h4 className="text-black font-semibold">{testimonial.name}</h4>
-          <p className="text-gray-600 text-sm">{testimonial.role}</p>
+          <p className="text-[#085567] text-sm">{testimonial.role}</p>
         </div>
       </div>
     </div>
@@ -155,7 +156,7 @@ function CounterStat({ value, label, suffix = '' }: { value: number; label: stri
       <div className="text-3xl font-bold text-black mb-1">
         {count}{suffix}
       </div>
-      <div className="text-gray-600 text-sm">{label}</div>
+      <div className="text-black text-sm">{label}</div>
     </div>
   );
 }
@@ -164,6 +165,7 @@ export default function Testimonials() {
   const titleAnimation = useScrollAnimation({ threshold: 0.1 });
   const statsAnimation = useScrollAnimation({ threshold: 0.2 });
   const ctaAnimation = useScrollAnimation({ threshold: 0.2 });
+  const navigate = useNavigate();
 
   return (
     <section className="py-24 bg-white">
@@ -174,10 +176,10 @@ export default function Testimonials() {
             ref={titleAnimation.elementRef}
             className={`text-2xl md:text-6xl font-bold text-black mb-4 scroll-fade-up ${titleAnimation.isVisible ? 'visible' : ''}`}
           >
-            What Our Clients Say
+            Student <span className="text-[#085567]">Success Stories</span>
           </h2>
-          <p className={`text-sm md:text-lg text-gray-600 max-w-2xl mx-auto scroll-fade-up stagger-1 ${titleAnimation.isVisible ? 'visible' : ''}`}>
-            Trusted by leading companies worldwide for exceptional service quality and transformative results.
+          <p className={`text-sm md:text-lg text-black max-w-2xl mx-auto scroll-fade-up stagger-1 ${titleAnimation.isVisible ? 'visible' : ''}`}>
+            Hear from dentists who achieved their international career goals with DICE Dental Academy's comprehensive training.
           </p>
         </div>
 
@@ -191,12 +193,12 @@ export default function Testimonials() {
         {/* Stats section */}
         <div 
           ref={statsAnimation.elementRef}
-          className={`grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 py-8 border-y border-black scroll-fade-up ${statsAnimation.isVisible ? 'visible' : ''}`}
+          className={`grid grid-cols-2 md:grid-cols-4 gap-8 mb-16 py-8 border-y border-[#085567] scroll-fade-up ${statsAnimation.isVisible ? 'visible' : ''}`}
         >
-          <CounterStat value={500} label="Happy Clients" suffix="+" />
-          <CounterStat value={98} label="Satisfaction Rate" suffix="%" />
-          <CounterStat value={1000} label="Projects Delivered" suffix="+" />
-          <CounterStat value={24} label="Support Available" suffix="/7" />
+          <CounterStat value={300} label="Graduates Trained" suffix="+" />
+          <CounterStat value={95} label="Exam Success Rate" suffix="%" />
+          <CounterStat value={50} label="International Placements" suffix="+" />
+          <CounterStat value={15} label="Years Experience" suffix="+" />
         </div>
 
         {/* CTA */}
@@ -204,9 +206,12 @@ export default function Testimonials() {
           ref={ctaAnimation.elementRef}
           className={`text-center scroll-fade-up ${ctaAnimation.isVisible ? 'visible' : ''}`}
         >
-          <p className="text-gray-700 mb-6">Ready to join our family of satisfied clients?</p>
-          <button className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors">
-            Start Your Journey With Us →
+          <p className="text-black mb-6">Ready to advance your dental career with world-class training?</p>
+          <button 
+            onClick={() => navigate('/contact')}
+            className="bg-[#085567] text-white px-8 py-3 rounded-full font-semibold hover:bg-[#064451] transition-all transform hover:scale-105 hover:-translate-y-1 hover:shadow-2xl shadow-lg"
+          >
+            Start Your Journey Today →
           </button>
         </div>
       </div>
